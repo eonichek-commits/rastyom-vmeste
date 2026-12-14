@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Найдите идею для партнёрства по одному вопросу клиента и подготовьте первое приглашение.">
+  <meta name="theme-color" content="#102f24">
+  <title>Растём вместе</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <span class="win-symbol" aria-hidden="true"></span>
+      <span>Конструктор коллабораций</span>
+    </header>
+
+    <header class="intro">
+      <div class="intro-copy">
+        <h1>Растём <span>вместе</span></h1>
+        <p>Соберите с партнером уникальную услугу, которая комплексно решит задачу клиента</p>
+        <a class="primary intro-action" href="#workbench">Подобрать идею <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="intro-image" src="collaboration-hero.jpg" alt="Фотограф и веб-дизайнер вместе обсуждают макет сайта в студии" width="1536" height="1024" fetchpriority="high">
+    </header>
+
+    <div class="workbench" id="workbench">
+      <section class="choices" aria-label="Подбор партнёра">
+        <fieldset class="business-fieldset">
+          <legend>Ваш бизнес</legend>
+          <div class="businesses" id="businesses"></div>
+          <p class="demo-note">Демонстрационная версия · 2 бизнеса и 4 ситуации</p>
+        </fieldset>
+        <fieldset>
+          <legend>С каким вопросом приходит клиент?</legend>
+          <div id="situations" class="situations"></div>
+        </fieldset>
+        <p class="hint">Поменяй задачу клиента и посмотри, как изменится идея партнерства</p>
+      </section>
+
+      <section class="result" id="recommendation" aria-labelledby="idea">
+        <p class="result-label">Готовая идея для коллаборации:</p>
+        <div class="result-content" id="result-content">
+          <div class="connection" aria-label="Возможная связка бизнесов">
+            <span id="owner"></span>
+            <span class="join" aria-hidden="true">+</span>
+            <span id="partner"></span>
+          </div>
+          <h2 id="idea"></h2>
+          <p id="offer" class="offer"></p>
+          <div class="win-heading"><span class="win-symbol" aria-hidden="true"></span>WIN–WIN</div>
+          <dl class="benefits">
+            <div><dt>Клиент:</dt><dd id="client"></dd></div>
+            <div><dt id="you-role">Вы:</dt><dd id="you"></dd></div>
+            <div><dt id="partner-role">Партнёр:</dt><dd id="them"></dd></div>
+          </dl>
+        </div>
+        <div class="result-actions">
+          <button id="partner-search-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="partner-search">Найти партнёра в моём городе</button>
+          <button id="invitation-toggle" class="primary" type="button" aria-expanded="false" aria-controls="invitation">Как предложить? <span aria-hidden="true">↘</span></button>
+        </div>
+        <div class="partner-search" id="partner-search" hidden>
+          <label for="partner-city" class="visually-hidden">Выбрать город</label>
+          <select id="partner-city">
+            <option value="" selected disabled>Выбрать город</option>
+            <option value="moscow">Москва</option>
+            <option value="ekaterinburg">Екатеринбург</option>
+            <option value="spb">Санкт-Петербург</option>
+          </select>
+          <a id="partner-map" target="_blank" rel="noopener noreferrer" hidden>Открыть карту 2ГИС <span aria-hidden="true">↗</span><span class="visually-hidden"> в новой вкладке</span></a>
+        </div>
+      </section>
+      <section class="invitation" id="invitation" aria-labelledby="invitation-title" hidden>
+        <h2 id="invitation-title">Приглашение партнёру</h2>
+        <label for="draft">Добавьте имя и детали перед отправкой</label>
+        <textarea id="draft" rows="6"></textarea>
+        <div class="invite-actions">
+          <button type="button" class="copy" id="copy">Скопировать текст</button>
+          <p role="status" id="copy-status"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <a href="https://github.com/eonichek-commits/rastyom-vmeste" target="_blank" rel="noopener noreferrer">Посмотреть исходный код <span aria-hidden="true">↗</span><span class="visually-hidden"> на GitHub в новой вкладке</span></a>
+    </footer>
+    <p class="visually-hidden" id="announcement" role="status"></p>
+    <noscript><p>Включите JavaScript в браузере, чтобы подобрать партнёра.</p></noscript>
+  </main>
+</body>
+</html>
